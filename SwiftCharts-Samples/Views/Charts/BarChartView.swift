@@ -11,10 +11,10 @@ import Charts
 // MARK: Chapter 1
 // MARK: 1.1 display bars horizontally with constant values using BarMark(x:y:)
 // MARK: 1.2 display bars procedurally with a real dataset
-// MARK: 1.3 customize bars styles
+// MARK: 1.3 customize bars styles in chart background, border, color scale -- uncomment the commented code
 // MARK: 1.4 display stacked bars with multiple datasets (data series)
-
-// MARK: 1.5 bar charts arent perfect for all datasets -> turn to line charts
+// MARK: 1.5 use RuleMark() to display critical values
+// MARK: 1.6 bar charts arent perfect for all datasets -> turn to line charts
 
 struct BarChartView: View {
 
@@ -26,46 +26,18 @@ struct BarChartView: View {
                 VStack(alignment: .leading, spacing: 1) {
                     title
                     Chart {
-                        ForEach(BarChartModel.dataSeries, id: \.name) {
-                            BarMark(
-                                x: .value("Name", $0.name),
-                                y: .value("Sales", $0.sales)
-                            )
-                            .foregroundStyle(by: .value("Store", $0.store))
-                        }
-
-                        if showRuleMarks {
-
-                            RuleMark(y: .value("Average Sales of Store A", BarChartModel.averageSalesOfStoreA))
-                                .annotation(position: .topLeading) {
-                                    Text("Average sales of store A")
-                                        .font(.caption)
-                                        .padding(5)
-                                        .offset(x: 150)
-                                }
-                                .foregroundStyle(.red)
-
-                            RuleMark(y: .value("Average Sales of Store B", BarChartModel.averageSalesOfStoreB))
-                                .annotation(position: .topLeading) {
-                                    Text("Average sales of store B")
-                                        .font(.caption)
-                                        .padding(5)
-                                        .offset(x: 150)
-                                }
-                                .foregroundStyle(.red)
-
-                        }
+                        // TODO:
                     }
-                    .chartPlotStyle(content: { plotArea in
-                        plotArea
-                            .frame(height: 300)
-                            .background(.green.opacity(0.2))
-                            .border(.green, width: 1)
-                    })
-                    .chartForegroundStyleScale([
-                        "Store A": .blue,
-                        "Store B": .green
-                    ])
+//                    .chartPlotStyle(content: { plotArea in
+//                        plotArea
+//                            .frame(height: 300)
+//                            .background(.green.opacity(0.2))
+//                            .border(.green, width: 1)
+//                    })
+//                    .chartForegroundStyleScale([
+//                        "Store A": .blue,
+//                        "Store B": .green
+//                    ])
                 }
 
                 Spacer(minLength: 50)

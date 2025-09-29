@@ -22,21 +22,7 @@ struct AreaChartView: View {
                     title
 
                     Chart {
-                        ForEach(AreaChartModel.dataSeries) {
-                            AreaMark(
-                                x: .value("Month", $0.month),
-                                yStart: .value("Daily Min", $0.dailyMin),
-                                yEnd: .value("Daily Max", $0.dailyMax)
-                            )
-                            .opacity(0.3)
-
-                            if showDailyAverage {
-                                LineMark(
-                                    x: .value("Month", $0.month),
-                                    y: .value("Sales", $0.dailyAverage)
-                                )
-                            }
-                        }
+                        // TODO: 
                     }
                     .frame(height: 240)
                     .animation(.spring, value: showDailyAverage)

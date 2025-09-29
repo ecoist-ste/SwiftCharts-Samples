@@ -14,43 +14,37 @@ import Charts
 // MARK: 4.3 Customize the chart's label, axis, etc.
 
 struct PointChartView: View {
-    @State var pose: Chart3DPose = .default
+//    @State var pose: Chart3DPose = .default
 
     var body: some View {
-        Chart3D(penguins) { penguin in
-            PointMark(
-                x: .value("Flipper Length", penguin.flipperLength),
-                y: .value("Weight", penguin.weight),
-                z: .value("Beak Length", penguin.beakLength)
-            )
-            .foregroundStyle(by: .value("Species", penguin.species))
-            .symbolSize(0.035)
+        Chart3D { 
+
         }
         .frame(height: 400)
-        .chart3DPose($pose)
-        .chartXAxisLabel("Flipper Length (mm)")
-        .chartYAxisLabel("Weight (kg)")
-        .chartZAxisLabel("Beak Length (mm)")
-        .chartXAxis {
-            AxisMarks {
-                AxisValueLabel()
-            }
-        }
-        .chartYAxis {
-            AxisMarks {
-                AxisValueLabel()
-            }
-        }
-        .chartZAxis {
-            AxisMarks {
-                AxisValueLabel()
-
-            }
-        }
-        .chartPlotStyle {
-            $0.background(.pink.opacity(0.2))
-                .border(Color.pink, width: 1)
-        }
+//        .chart3DPose($pose)
+//        .chartXAxisLabel("Flipper Length (mm)")
+//        .chartYAxisLabel("Weight (kg)")
+//        .chartZAxisLabel("Beak Length (mm)")
+//        .chartXAxis {
+//            AxisMarks {
+//                AxisValueLabel()
+//            }
+//        }
+//        .chartYAxis {
+//            AxisMarks {
+//                AxisValueLabel()
+//            }
+//        }
+//        .chartZAxis {
+//            AxisMarks {
+//                AxisValueLabel()
+//
+//            }
+//        }
+//        .chartPlotStyle {
+//            $0.background(.pink.opacity(0.2))
+//                .border(Color.pink, width: 1)
+//        }
 
     }
 }

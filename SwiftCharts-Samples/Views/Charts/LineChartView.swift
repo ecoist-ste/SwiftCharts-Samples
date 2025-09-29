@@ -22,36 +22,7 @@ struct LineChartView: View {
                 VStack(alignment: .leading, spacing: 1) {
                     title
                     Chart {
-                        ForEach(LineChartModel.dataSeries, id: \.name) {
-                            LineMark(
-                                x: .value("Name", $0.name),
-                                y: .value("Sales", $0.sales)
-                            )
-                            .interpolationMethod(.catmullRom)
-                            .foregroundStyle(by: .value("Store", $0.store))
-                            .symbol(Circle().strokeBorder(lineWidth: 2))
-
-                        }
-
-                        if showRuleMarks {
-
-                            RuleMark(y: .value("Average Sales of Store A", BarChartModel.averageSalesOfStoreA))
-                                .annotation(position: .bottom) {
-                                    Text("Average sales of store A")
-                                        .font(.caption)
-
-                                }
-                                .foregroundStyle(.red)
-
-                            RuleMark(y: .value("Average Sales of Store B", BarChartModel.averageSalesOfStoreB))
-                                .annotation(position: .bottom) {
-                                    Text("Average sales of store B")
-                                        .font(.caption)
-
-                                }
-                                .foregroundStyle(.red)
-
-                        }
+                        // TODO: 
                     }
                     .chartForegroundStyleScale([
                         "Store A": .blue,
