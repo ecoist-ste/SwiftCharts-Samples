@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Charts
 
 struct PointChartView: View {
     var body: some View {

@@ -35,16 +35,6 @@
 			path = "SwiftCharts-Samples";
 			sourceTree = "<group>";
 		};
-		26E70FE52E8A10ED00748FCA /* SwiftCharts-SamplesTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "SwiftCharts-SamplesTests";
-			sourceTree = "<group>";
-		};
-		26E70FEF2E8A10ED00748FCA /* SwiftCharts-SamplesUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "SwiftCharts-SamplesUITests";
-			sourceTree = "<group>";
-		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -76,8 +66,6 @@
 			isa = PBXGroup;
 			children = (
 				26E70FD72E8A10EB00748FCA /* SwiftCharts-Samples */,
-				26E70FE52E8A10ED00748FCA /* SwiftCharts-SamplesTests */,
-				26E70FEF2E8A10ED00748FCA /* SwiftCharts-SamplesUITests */,
 				26E70FD62E8A10EB00748FCA /* Products */,
 			);
 			sourceTree = "<group>";
@@ -130,9 +118,6 @@
 			dependencies = (
 				26E70FE42E8A10ED00748FCA /* PBXTargetDependency */,
 			);
-			fileSystemSynchronizedGroups = (
-				26E70FE52E8A10ED00748FCA /* SwiftCharts-SamplesTests */,
-			);
 			name = "SwiftCharts-SamplesTests";
 			packageProductDependencies = (
 			);
@@ -152,9 +137,6 @@
 			);
 			dependencies = (
 				26E70FEE2E8A10ED00748FCA /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				26E70FEF2E8A10ED00748FCA /* SwiftCharts-SamplesUITests */,
 			);
 			name = "SwiftCharts-SamplesUITests";
 			packageProductDependencies = (
@@ -395,6 +377,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 575PRHZ9KY;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -426,6 +409,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 575PRHZ9KY;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
