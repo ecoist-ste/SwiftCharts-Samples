@@ -8,6 +8,10 @@
 import SwiftUI
 import Charts
 
+// MARK: Chapter 3 - Use area charts to display the variance of the data
+// MARK: 3.1 for each data point we need a min and max, and the value itself
+// MARK: 3.2 Use AreaMark(x:yStart:yEnd)
+
 struct AreaChartView: View {
     @State private var showDailyAverage = false
 

@@ -9,7 +9,7 @@ import SwiftUI
 import Charts
 
 // MARK: Chapter 1
-// MARK: 1.1 display bars horizontally with constant values
+// MARK: 1.1 display bars horizontally with constant values using BarMark(x:y:)
 // MARK: 1.2 display bars procedurally with a real dataset
 // MARK: 1.3 customize bars styles
 // MARK: 1.4 display stacked bars with multiple datasets (data series)

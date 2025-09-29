@@ -8,6 +8,11 @@
 import SwiftUI
 import Charts
 
+// MARK: Chapter 2 - Use line charts to display sales of different Starbucks stores
+// MARK: 2.1 Copy the code from barchart and replace the BarMark with LineMark(x:y:)
+// MARK: 2.2 Customize the symbol of each data point
+// MARK: 2.3 Customize the interpolation method to be catmullRom
+
 struct LineChartView: View {
     @State private var showRuleMarks = false
 
@@ -17,7 +22,7 @@ struct LineChartView: View {
                 VStack(alignment: .leading, spacing: 1) {
                     title
                     Chart {
-                        ForEach(BarChartModel.dataSeries, id: \.name) {
+                        ForEach(LineChartModel.dataSeries, id: \.name) {
                             LineMark(
                                 x: .value("Name", $0.name),
                                 y: .value("Sales", $0.sales)
@@ -62,9 +67,9 @@ struct LineChartView: View {
                     Toggle("Show Average", isOn: $showRuleMarks)
 
 
-                    }
                 }
             }
+        }
 
     }
 
@@ -81,7 +86,7 @@ struct LineChartView: View {
 
 struct LineChartModel {
     static let dataSeries = [
-        // MARK: Store A's data (high + consistent → higher average, low variance)
+        // MARK: Store A's data
         (store: "Store A", name: "Latte", sales: 950),
         (store: "Store A", name: "Macchiato", sales: 930),
         (store: "Store A", name: "Pumpkin Spice Latte", sales: 920),
@@ -89,7 +94,7 @@ struct LineChartModel {
         (store: "Store A", name: "Frappuccino", sales: 960),
         (store: "Store A", name: "Americano", sales: 945),
 
-        // MARK: Store B's data (lower average, huge variance)
+        // MARK: Store B's data
         (store: "Store B", name: "Latte", sales: 100),
         (store: "Store B", name: "Macchiato", sales: 450),
         (store: "Store B", name: "Pumpkin Spice Latte", sales: 1100),

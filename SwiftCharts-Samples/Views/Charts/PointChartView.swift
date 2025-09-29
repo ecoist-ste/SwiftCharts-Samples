@@ -8,6 +8,11 @@
 import SwiftUI
 import Charts
 
+// MARK: Chapter 4 - Use PointMark to render 3d scatterplot
+// MARK: 4.1 Use PointMark(x:y:z)
+// MARK: 4.2 Use Chart3DPose to allow for interactivity
+// MARK: 4.3 Customize the chart's label, axis, etc.
+
 struct PointChartView: View {
     @State var pose: Chart3DPose = .default
 
