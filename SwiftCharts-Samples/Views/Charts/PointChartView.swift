@@ -9,10 +9,71 @@ import SwiftUI
 import Charts
 
 struct PointChartView: View {
+    @State var pose: Chart3DPose = .default
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        Chart3D(penguins) { penguin in
+            PointMark(
+                x: .value("Flipper Length", penguin.flipperLength),
+                y: .value("Weight", penguin.weight),
+                z: .value("Beak Length", penguin.beakLength)
+            )
+            .foregroundStyle(by: .value("Species", penguin.species))
+            .symbolSize(0.035)
+        }
+        .frame(height: 400)
+        .chart3DPose($pose)
+        .chartXAxisLabel("Flipper Length (mm)")
+        .chartYAxisLabel("Weight (kg)")
+        .chartZAxisLabel("Beak Length (mm)")
+        .chartXAxis {
+            AxisMarks {
+                AxisValueLabel()
+            }
+        }
+        .chartYAxis {
+            AxisMarks {
+                AxisValueLabel()
+            }
+        }
+        .chartZAxis {
+            AxisMarks {
+                AxisValueLabel()
+
+            }
+        }
+        .chartPlotStyle {
+            $0.background(.pink.opacity(0.2))
+                .border(Color.pink, width: 1)
+        }
+
     }
 }
+
+let penguins: [Penguin] = [
+    Penguin(species: "Adelie", flipperLength: 20, weight: 25, beakLength: 22),
+    Penguin(species: "Adelie", flipperLength: 30, weight: 28, beakLength: 32),
+    Penguin(species: "Adelie", flipperLength: 25, weight: 22, beakLength: 27),
+
+    Penguin(species: "Chinstrap", flipperLength: 45, weight: 50, beakLength: 48),
+    Penguin(species: "Chinstrap", flipperLength: 55, weight: 52, beakLength: 57),
+    Penguin(species: "Chinstrap", flipperLength: 60, weight: 58, beakLength: 62),
+
+    Penguin(species: "Gentoo", flipperLength: 70, weight: 72, beakLength: 74),
+    Penguin(species: "Gentoo", flipperLength: 80, weight: 78, beakLength: 82),
+    Penguin(species: "Gentoo", flipperLength: 90, weight: 88, beakLength: 92)
+]
+
+
+struct Penguin: Identifiable {
+    let id = UUID()
+    let species: String
+    let flipperLength: Double   // mm
+    let weight: Double          // kg
+    let beakLength: Double      // mm
+}
+
+
 
 #Preview {
     PointChartView()

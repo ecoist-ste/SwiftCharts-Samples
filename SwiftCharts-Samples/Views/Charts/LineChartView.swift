@@ -12,15 +12,10 @@ struct LineChartView: View {
     @State private var showRuleMarks = false
 
     var body: some View {
-        VStack {
-            GroupBox("Bar Chart") {
-                VStack(alignment: .leading) {
-                    HStack {
-                        Text("Monthly Starbucks Sales by Product")
-                        Spacer()
-
-                    }
-
+        List {
+            VStack(alignment: .leading) {
+                VStack(alignment: .leading, spacing: 1) {
+                    title
                     Chart {
                         ForEach(BarChartModel.dataSeries, id: \.name) {
                             LineMark(
@@ -36,47 +31,51 @@ struct LineChartView: View {
                         if showRuleMarks {
 
                             RuleMark(y: .value("Average Sales of Store A", BarChartModel.averageSalesOfStoreA))
-                                .annotation(position: .topLeading) {
+                                .annotation(position: .bottom) {
                                     Text("Average sales of store A")
                                         .font(.caption)
-                                        .padding(5)
-                                        .offset(x: 150)
+
                                 }
                                 .foregroundStyle(.red)
 
                             RuleMark(y: .value("Average Sales of Store B", BarChartModel.averageSalesOfStoreB))
-                                .annotation(position: .topLeading) {
+                                .annotation(position: .bottom) {
                                     Text("Average sales of store B")
                                         .font(.caption)
-                                        .padding(5)
-                                        .offset(x: 150)
+
                                 }
                                 .foregroundStyle(.red)
 
                         }
                     }
-                    .chartPlotStyle(content: { plotArea in
-                        plotArea
-                            .frame(height: 300)
-                            .background(.green.opacity(0.2))
-                            .border(.green, width: 1)
-                    })
                     .chartForegroundStyleScale([
                         "Store A": .blue,
                         "Store B": .green
                     ])
+                    .frame(height: 240)
+                    .animation(.spring, value: showRuleMarks)
+
+                    Spacer(minLength: 50)
+
+                    Text("Options").opacity(0.5).font(.title3).padding(.bottom)
+
+                    Toggle("Show Average", isOn: $showRuleMarks)
+
+
+                    }
                 }
             }
 
-            Button(showRuleMarks ? "No Average" : "Show Average") {
-                withAnimation(.spring) {
-                    showRuleMarks.toggle()
-                }
+    }
 
-
-            }
+    private var title: some View {
+        VStack(alignment: .leading) {
+            Text("Sales in bar chart")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+            Text("Sales of starbucks by stores")
+                .font(.title2.bold())
         }
-        .padding()
     }
 }
 

@@ -14,20 +14,17 @@ import Charts
 // MARK: 1.3 customize bars styles
 // MARK: 1.4 display stacked bars with multiple datasets (data series)
 
+// MARK: 1.5 bar charts arent perfect for all datasets -> turn to line charts
+
 struct BarChartView: View {
 
     @State private var showRuleMarks = false
 
     var body: some View {
-        VStack {
-            GroupBox("Bar Chart") {
-                VStack(alignment: .leading) {
-                    HStack {
-                        Text("Monthly Starbucks Sales by Product")
-                        Spacer()
-
-                    }
-
+        List {
+            VStack(alignment: .leading) {
+                VStack(alignment: .leading, spacing: 1) {
+                    title
                     Chart {
                         ForEach(BarChartModel.dataSeries, id: \.name) {
                             BarMark(
@@ -70,13 +67,23 @@ struct BarChartView: View {
                         "Store B": .green
                     ])
                 }
-            }
 
-            Button(showRuleMarks ? "No Average" : "Show Average") {
-                showRuleMarks.toggle()
+                Spacer(minLength: 50)
+                
+                Text("Options").opacity(0.5).font(.title3).padding(.bottom)
+                Toggle("Show Average", isOn: $showRuleMarks)
             }
         }
-        .padding()
+    }
+
+    private var title: some View {
+        VStack(alignment: .leading) {
+            Text("Sales in bar chart")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+            Text("Sales of starbucks by stores")
+                .font(.title2.bold())
+        }
     }
 }
 
