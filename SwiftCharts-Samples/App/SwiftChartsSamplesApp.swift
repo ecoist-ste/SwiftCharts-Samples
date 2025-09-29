@@ -8,10 +8,10 @@
 import SwiftUI
 
 @main
-struct SwiftCharts_SamplesApp: App {
+struct SwiftChartsSamplesApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            HomeView()
         }
     }
 }
